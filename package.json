@@ -24,8 +24,21 @@
     "tailwindcss": "^2.2.19"
   },
   "devDependencies": {
+    "autoprefixer": "^10.4.2",
     "postcss": "^8.4.5",
-    "autoprefixer": "^10.4.2"
+    "react-scripts": "^5.0.1"
   },
-  "homepage": "."
+  "homepage": ".",
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
 }
