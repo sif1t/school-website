@@ -36,9 +36,10 @@ const AboutPage = () => {
 
     const milestones = [
         { year: "1995", event: "School established with just three classrooms and 40 students" },
-        { year: "2000", event: "Expanded to include classes 6 through 10 with full government recognition" },
+        { year: "1998", event: "Expanded to include classes 1 through 5 with primary education program" },
+        { year: "2000", event: "Completed expansion to include classes 6 through 10 with full government recognition" },
         { year: "2005", event: "Built new science laboratories and computer center" },
-        { year: "2010", event: "Achieved 100% pass rate in Secondary School Certificate examinations" },
+        { year: "2010", event: "Achieved 100% pass rate in Primary Education Completion Examination (PECE) and Secondary School Certificate examinations" },
         { year: "2015", event: "Introduced digital classrooms and modern teaching methodologies" },
         { year: "2020", event: "Completed campus expansion with new library and sports facilities" },
         { year: "2025", event: "Celebrating 30 years of educational excellence" }
@@ -72,7 +73,7 @@ const AboutPage = () => {
                         <h1 className="text-5xl font-bold mb-6 text-gray-800">About Bengali School</h1>
                         <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-indigo-600 mx-auto mb-10"></div>
                         <p className="text-xl md:text-2xl leading-relaxed text-center max-w-4xl mx-auto text-gray-700 font-light">
-                            Since 1995, we have been dedicated to providing quality education to students from class six to class ten, nurturing them to become responsible citizens and lifelong learners.
+                            Since 1995, we have been dedicated to providing quality education to students from class one to class ten, nurturing them to become responsible citizens and lifelong learners.
                         </p>
                     </motion.div>
                 </div>

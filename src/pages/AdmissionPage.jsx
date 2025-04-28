@@ -253,6 +253,36 @@ const AdmissionPage = () => {
                                         <svg className="w-5 h-5 mr-2 text-blue-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                                         </svg>
+                                        <span>Class 1: 5-7 years</span>
+                                    </li>
+                                    <li className="flex items-start">
+                                        <svg className="w-5 h-5 mr-2 text-blue-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+                                        </svg>
+                                        <span>Class 2: 6-8 years</span>
+                                    </li>
+                                    <li className="flex items-start">
+                                        <svg className="w-5 h-5 mr-2 text-blue-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+                                        </svg>
+                                        <span>Class 3: 7-9 years</span>
+                                    </li>
+                                    <li className="flex items-start">
+                                        <svg className="w-5 h-5 mr-2 text-blue-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+                                        </svg>
+                                        <span>Class 4: 8-10 years</span>
+                                    </li>
+                                    <li className="flex items-start">
+                                        <svg className="w-5 h-5 mr-2 text-blue-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+                                        </svg>
+                                        <span>Class 5: 9-11 years</span>
+                                    </li>
+                                    <li className="flex items-start">
+                                        <svg className="w-5 h-5 mr-2 text-blue-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+                                        </svg>
                                         <span>Class 6: 10-12 years</span>
                                     </li>
                                     <li className="flex items-start">
@@ -389,6 +419,8 @@ const AdmissionPage = () => {
                                     {[
                                         { type: "Application Fee", amount: "৳500", note: null },
                                         { type: "Admission Fee", amount: "৳15,000", note: "One-time payment" },
+                                        { type: "Tuition Fee (Class 1-3)", amount: "৳36,000", note: null },
+                                        { type: "Tuition Fee (Class 4-5)", amount: "৳42,000", note: null },
                                         { type: "Tuition Fee (Class 6-8)", amount: "৳48,000", note: null },
                                         { type: "Tuition Fee (Class 9-10)", amount: "৳60,000", note: null },
                                         { type: "Laboratory Fee", amount: "৳5,000", note: null },
@@ -441,7 +473,7 @@ const AdmissionPage = () => {
                         <div className="flex justify-center mt-8">
                             <a href="#application-form" className="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium">
                                 <span>Apply for financial aid</span>
-                                <svg className="w-5 h-5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <svg className="w-5 h-5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
                                 </svg>
                             </a>
@@ -561,6 +593,11 @@ const AdmissionPage = () => {
                                             required
                                         >
                                             <option value="">Select Class</option>
+                                            <option value="1">Class 1</option>
+                                            <option value="2">Class 2</option>
+                                            <option value="3">Class 3</option>
+                                            <option value="4">Class 4</option>
+                                            <option value="5">Class 5</option>
                                             <option value="6">Class 6</option>
                                             <option value="7">Class 7</option>
                                             <option value="8">Class 8</option>

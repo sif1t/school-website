@@ -66,7 +66,7 @@ const HomePage = () => {
                         <div>
                             <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight">Welcome to Bengali School</h1>
                             <p className="text-xl mb-6 text-blue-100">Empowering minds, building futures. Excellence in education since 1995.</p>
-                            <p className="mb-8 text-blue-100">We provide quality education for students from class six to class ten in a nurturing and stimulating environment.</p>
+                            <p className="mb-8 text-blue-100">We provide quality education for students from class one to class ten in a nurturing and stimulating environment.</p>
                             <div className="flex flex-wrap gap-4">
                                 <a href="#" className="bg-white text-blue-700 hover:bg-blue-50 font-medium py-2 px-6 rounded-full transition-colors shadow-md">
                                     Admission Info

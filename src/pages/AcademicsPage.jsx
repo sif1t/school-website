@@ -31,32 +31,42 @@ const AcademicsPage = () => {
         {
             subject: 'Languages',
             description: 'Our language curriculum focuses on developing strong communication skills in Bengali and English. Students learn grammar, literature, and composition while developing critical reading and writing skills.',
-            classes: 'Classes 6-10'
+            classes: 'Classes 1-10'
         },
         {
             subject: 'Mathematics',
             description: 'Our mathematics curriculum develops logical thinking, problem-solving abilities, and quantitative reasoning. Students progress from basic arithmetic to advanced algebra, geometry, and statistics.',
-            classes: 'Classes 6-10'
+            classes: 'Classes 1-10'
         },
         {
             subject: 'Science',
-            description: 'Our science curriculum starts with general science in junior classes and branches into physics, chemistry, and biology in higher classes. Practical experiments complement theoretical learning.',
-            classes: 'Classes 6-10'
+            description: 'Our science curriculum starts with environmental studies in primary classes, general science in junior classes, and branches into physics, chemistry, and biology in higher classes. Practical experiments complement theoretical learning.',
+            classes: 'Classes 1-10'
         },
         {
             subject: 'Social Studies',
             description: 'Social studies cover history, geography, civics, and economics. Students learn about Bangladesh and global societies, developing an understanding of cultural, historical, and political contexts.',
-            classes: 'Classes 6-10'
+            classes: 'Classes 1-10'
         },
         {
             subject: 'Computer Science',
             description: 'Students learn computer fundamentals, programming basics, and information technology applications. Higher classes focus on programming languages and practical software development.',
-            classes: 'Classes 9-10'
+            classes: 'Classes 4-10'
         },
         {
             subject: 'Religious Studies',
             description: 'Students learn about religious principles, ethics, and moral values in accordance with their respective faiths while promoting respect for all religions.',
-            classes: 'Classes 6-8'
+            classes: 'Classes 1-10'
+        },
+        {
+            subject: 'Arts and Crafts',
+            description: 'Our arts program develops creativity, fine motor skills, and aesthetic appreciation through various mediums including drawing, painting, and crafts.',
+            classes: 'Classes 1-8'
+        },
+        {
+            subject: 'Physical Education',
+            description: 'Physical education promotes healthy lifestyles, teamwork, and physical fitness through organized games, sports, and exercises.',
+            classes: 'Classes 1-10'
         }
     ];
 
@@ -237,7 +247,7 @@ const AcademicsPage = () => {
                     <div>
                         <h2 className="text-3xl font-bold mb-6 text-gray-800">Our Classes</h2>
                         <p className="mb-8 text-gray-600">
-                            We offer comprehensive education for students from class six to class ten. Each grade follows a structured curriculum with specialized teachers for different subjects. Class sizes are kept optimal to ensure personalized attention to each student.
+                            We offer comprehensive education for students from class one to class ten. Each grade follows a structured curriculum with specialized teachers for different subjects. Class sizes are kept optimal to ensure personalized attention to each student.
                         </p>
 
                         <ClassInfo />

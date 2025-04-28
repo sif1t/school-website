@@ -10,6 +10,81 @@ const ClassInfo = () => {
 
     const classes = [
         {
+            id: 1,
+            name: "Class One",
+            description: "The foundation year that introduces young students to formal education with a focus on developing basic literacy, numeracy, and social skills.",
+            classTeacher: "Mrs. Fatema",
+            subjects: ["Bengali", "English", "Mathematics", "Environmental Studies", "Arts and Crafts", "Physical Play and Movement"],
+            schedule: "Sunday to Thursday, 9:00 AM - 1:30 PM",
+            highlights: [
+                "Introduction to alphabet and basic reading",
+                "Number recognition and counting",
+                "Hands-on learning activities",
+                "Development of fine motor skills through art and crafts"
+            ],
+            image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-1.2.1&auto=format&fit=crop&q=80&w=1322"
+        },
+        {
+            id: 2,
+            name: "Class Two",
+            description: "Builds on the foundation of Class One with a focus on developing reading fluency, writing skills, and basic mathematical operations.",
+            classTeacher: "Mr. Karim",
+            subjects: ["Bengali", "English", "Mathematics", "Environmental Studies", "Arts and Crafts", "Physical Education"],
+            schedule: "Sunday to Thursday, 9:00 AM - 2:00 PM",
+            highlights: [
+                "Reading and comprehension skills",
+                "Basic addition and subtraction",
+                "Introduction to science concepts",
+                "Cooperative learning activities"
+            ],
+            image: "https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-1.2.1&auto=format&fit=crop&q=80&w=1470"
+        },
+        {
+            id: 3,
+            name: "Class Three",
+            description: "Extends learning with more complex language and mathematical concepts while introducing students to a broader range of subjects.",
+            classTeacher: "Mrs. Sultana",
+            subjects: ["Bengali", "English", "Mathematics", "Science", "Social Studies", "Religious Studies", "Arts and Crafts", "Physical Education"],
+            schedule: "Sunday to Thursday, 8:30 AM - 2:00 PM",
+            highlights: [
+                "Multiplication and division concepts",
+                "Creative writing and storytelling",
+                "Basic scientific experiments",
+                "Cultural awareness and social studies"
+            ],
+            image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-1.2.1&auto=format&fit=crop&q=80&w=1322"
+        },
+        {
+            id: 4,
+            name: "Class Four",
+            description: "Develops higher-order thinking skills with more advanced academic content and increased focus on independent learning.",
+            classTeacher: "Mr. Islam",
+            subjects: ["Bengali", "English", "Mathematics", "Science", "Bangladesh & Global Studies", "Religious Studies", "Arts and Crafts", "Physical Education"],
+            schedule: "Sunday to Thursday, 8:30 AM - 2:30 PM",
+            highlights: [
+                "Advanced mathematics with fractions and decimals",
+                "Geography and environmental science",
+                "Research and project-based learning",
+                "Introduction to digital literacy"
+            ],
+            image: "https://images.unsplash.com/photo-1571260899304-425eee4c7efc?ixlib=rb-1.2.1&auto=format&fit=crop&q=80&w=1470"
+        },
+        {
+            id: 5,
+            name: "Class Five",
+            description: "Final year of primary education that prepares students for the Primary Education Completion Examination (PECE) and transition to secondary education.",
+            classTeacher: "Ms. Akter",
+            subjects: ["Bengali", "English", "Mathematics", "Science", "Bangladesh & Global Studies", "Religious Studies", "Arts and Crafts", "Physical Education"],
+            schedule: "Sunday to Thursday, 8:00 AM - 2:30 PM",
+            highlights: [
+                "Intensive PECE examination preparation",
+                "Advanced language skills and comprehensive mathematics",
+                "Critical thinking and problem-solving focus",
+                "Development of study skills for secondary education"
+            ],
+            image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-1.2.1&auto=format&fit=crop&q=80&w=1332"
+        },
+        {
             id: 6,
             name: "Class Six",
             description: "Foundation year that introduces students to secondary education concepts and prepares them for the academic challenges ahead.",
@@ -140,7 +215,7 @@ const ClassInfo = () => {
                                     />
                                 </div>
                                 <div className="absolute -top-6 -right-6 bg-yellow-400 text-blue-800 font-bold px-6 py-3 rounded-lg shadow-lg transform -rotate-3 text-center">
-                                    <div className="text-2xl">5</div>
+                                    <div className="text-2xl">10</div>
                                     <div className="text-sm">Class Levels</div>
                                 </div>
                             </div>
@@ -226,7 +301,7 @@ const ClassInfo = () => {
                         <h2 className="text-4xl font-bold text-gray-800 mb-4">Our Classes</h2>
                         <div className="w-24 h-1 bg-blue-600 mx-auto mb-6"></div>
                         <p className="text-gray-600 max-w-3xl mx-auto text-lg">
-                            We offer comprehensive education from Class Six to Class Ten following the National Curriculum and Textbook Board (NCTB) guidelines, preparing students for JSC and SSC examinations.
+                            We offer comprehensive education from Class One to Class Ten following the National Curriculum and Textbook Board (NCTB) guidelines, preparing students for PECE, JSC and SSC examinations.
                         </p>
                     </div>
 
@@ -239,6 +314,51 @@ const ClassInfo = () => {
                                 }`}
                         >
                             All Classes
+                        </button>
+                        <button
+                            onClick={() => setActiveFilter('one')}
+                            className={`px-6 py-2 rounded-full text-sm font-medium transition-colors ${activeFilter === 'one'
+                                ? 'bg-blue-600 text-white shadow-md'
+                                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                                }`}
+                        >
+                            Class One
+                        </button>
+                        <button
+                            onClick={() => setActiveFilter('two')}
+                            className={`px-6 py-2 rounded-full text-sm font-medium transition-colors ${activeFilter === 'two'
+                                ? 'bg-blue-600 text-white shadow-md'
+                                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                                }`}
+                        >
+                            Class Two
+                        </button>
+                        <button
+                            onClick={() => setActiveFilter('three')}
+                            className={`px-6 py-2 rounded-full text-sm font-medium transition-colors ${activeFilter === 'three'
+                                ? 'bg-blue-600 text-white shadow-md'
+                                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                                }`}
+                        >
+                            Class Three
+                        </button>
+                        <button
+                            onClick={() => setActiveFilter('four')}
+                            className={`px-6 py-2 rounded-full text-sm font-medium transition-colors ${activeFilter === 'four'
+                                ? 'bg-blue-600 text-white shadow-md'
+                                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                                }`}
+                        >
+                            Class Four
+                        </button>
+                        <button
+                            onClick={() => setActiveFilter('five')}
+                            className={`px-6 py-2 rounded-full text-sm font-medium transition-colors ${activeFilter === 'five'
+                                ? 'bg-blue-600 text-white shadow-md'
+                                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                                }`}
+                        >
+                            Class Five
                         </button>
                         <button
                             onClick={() => setActiveFilter('six')}
