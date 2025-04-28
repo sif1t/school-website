@@ -47,8 +47,8 @@ const Header = () => {
                         <Link
                             to="/"
                             className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${isActive('/')
-                                    ? (isScrolled ? 'text-blue-600 bg-blue-50' : 'text-white bg-blue-700')
-                                    : (isScrolled ? 'text-gray-700 hover:text-blue-600 hover:bg-blue-50' : 'text-blue-100 hover:text-white hover:bg-blue-700')
+                                ? (isScrolled ? 'text-blue-600 bg-blue-50' : 'text-white bg-blue-700')
+                                : (isScrolled ? 'text-gray-700 hover:text-blue-600 hover:bg-blue-50' : 'text-blue-100 hover:text-white hover:bg-blue-700')
                                 }`}
                         >
                             Home
@@ -56,8 +56,8 @@ const Header = () => {
                         <Link
                             to="/about"
                             className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${isActive('/about')
-                                    ? (isScrolled ? 'text-blue-600 bg-blue-50' : 'text-white bg-blue-700')
-                                    : (isScrolled ? 'text-gray-700 hover:text-blue-600 hover:bg-blue-50' : 'text-blue-100 hover:text-white hover:bg-blue-700')
+                                ? (isScrolled ? 'text-blue-600 bg-blue-50' : 'text-white bg-blue-700')
+                                : (isScrolled ? 'text-gray-700 hover:text-blue-600 hover:bg-blue-50' : 'text-blue-100 hover:text-white hover:bg-blue-700')
                                 }`}
                         >
                             About Us
@@ -65,17 +65,26 @@ const Header = () => {
                         <Link
                             to="/academics"
                             className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${isActive('/academics')
-                                    ? (isScrolled ? 'text-blue-600 bg-blue-50' : 'text-white bg-blue-700')
-                                    : (isScrolled ? 'text-gray-700 hover:text-blue-600 hover:bg-blue-50' : 'text-blue-100 hover:text-white hover:bg-blue-700')
+                                ? (isScrolled ? 'text-blue-600 bg-blue-50' : 'text-white bg-blue-700')
+                                : (isScrolled ? 'text-gray-700 hover:text-blue-600 hover:bg-blue-50' : 'text-blue-100 hover:text-white hover:bg-blue-700')
                                 }`}
                         >
                             Academics
                         </Link>
                         <Link
+                            to="/admission"
+                            className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${isActive('/admission')
+                                ? (isScrolled ? 'text-blue-600 bg-blue-50' : 'text-white bg-blue-700')
+                                : (isScrolled ? 'text-gray-700 hover:text-blue-600 hover:bg-blue-50' : 'text-blue-100 hover:text-white hover:bg-blue-700')
+                                }`}
+                        >
+                            Admission
+                        </Link>
+                        <Link
                             to="/contact"
                             className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${isActive('/contact')
-                                    ? (isScrolled ? 'text-blue-600 bg-blue-50' : 'text-white bg-blue-700')
-                                    : (isScrolled ? 'text-gray-700 hover:text-blue-600 hover:bg-blue-50' : 'text-blue-100 hover:text-white hover:bg-blue-700')
+                                ? (isScrolled ? 'text-blue-600 bg-blue-50' : 'text-white bg-blue-700')
+                                : (isScrolled ? 'text-gray-700 hover:text-blue-600 hover:bg-blue-50' : 'text-blue-100 hover:text-white hover:bg-blue-700')
                                 }`}
                         >
                             Contact
@@ -90,15 +99,15 @@ const Header = () => {
                             </svg>
                             <span className="text-sm">+880 1234 567890</span>
                         </div>
-                        <a
-                            href="#"
+                        <Link
+                            to="/admission"
                             className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${isScrolled
-                                    ? 'bg-blue-600 text-white hover:bg-blue-700'
-                                    : 'bg-white text-blue-600 hover:bg-blue-50'
+                                ? 'bg-blue-600 text-white hover:bg-blue-700'
+                                : 'bg-white text-blue-600 hover:bg-blue-50'
                                 }`}
                         >
-                            Admissions
-                        </a>
+                            Apply for Admission
+                        </Link>
                     </div>
 
                     {/* Mobile Menu Button */}
@@ -136,8 +145,8 @@ const Header = () => {
                             <Link
                                 to="/"
                                 className={`px-3 py-2 rounded-md text-base font-medium ${isActive('/')
-                                        ? (isScrolled ? 'bg-blue-50 text-blue-600' : 'bg-blue-800 text-white')
-                                        : (isScrolled ? 'text-gray-700 hover:bg-blue-50' : 'text-blue-100 hover:bg-blue-800')
+                                    ? (isScrolled ? 'bg-blue-50 text-blue-600' : 'bg-blue-800 text-white')
+                                    : (isScrolled ? 'text-gray-700 hover:bg-blue-50' : 'text-blue-100 hover:bg-blue-800')
                                     }`}
                                 onClick={() => setIsMenuOpen(false)}
                             >
@@ -146,8 +155,8 @@ const Header = () => {
                             <Link
                                 to="/about"
                                 className={`px-3 py-2 rounded-md text-base font-medium ${isActive('/about')
-                                        ? (isScrolled ? 'bg-blue-50 text-blue-600' : 'bg-blue-800 text-white')
-                                        : (isScrolled ? 'text-gray-700 hover:bg-blue-50' : 'text-blue-100 hover:bg-blue-800')
+                                    ? (isScrolled ? 'bg-blue-50 text-blue-600' : 'bg-blue-800 text-white')
+                                    : (isScrolled ? 'text-gray-700 hover:bg-blue-50' : 'text-blue-100 hover:bg-blue-800')
                                     }`}
                                 onClick={() => setIsMenuOpen(false)}
                             >
@@ -156,18 +165,28 @@ const Header = () => {
                             <Link
                                 to="/academics"
                                 className={`px-3 py-2 rounded-md text-base font-medium ${isActive('/academics')
-                                        ? (isScrolled ? 'bg-blue-50 text-blue-600' : 'bg-blue-800 text-white')
-                                        : (isScrolled ? 'text-gray-700 hover:bg-blue-50' : 'text-blue-100 hover:bg-blue-800')
+                                    ? (isScrolled ? 'bg-blue-50 text-blue-600' : 'bg-blue-800 text-white')
+                                    : (isScrolled ? 'text-gray-700 hover:bg-blue-50' : 'text-blue-100 hover:bg-blue-800')
                                     }`}
                                 onClick={() => setIsMenuOpen(false)}
                             >
                                 Academics
                             </Link>
                             <Link
+                                to="/admission"
+                                className={`px-3 py-2 rounded-md text-base font-medium ${isActive('/admission')
+                                    ? (isScrolled ? 'bg-blue-50 text-blue-600' : 'bg-blue-800 text-white')
+                                    : (isScrolled ? 'text-gray-700 hover:bg-blue-50' : 'text-blue-100 hover:bg-blue-800')
+                                    }`}
+                                onClick={() => setIsMenuOpen(false)}
+                            >
+                                Admission
+                            </Link>
+                            <Link
                                 to="/contact"
                                 className={`px-3 py-2 rounded-md text-base font-medium ${isActive('/contact')
-                                        ? (isScrolled ? 'bg-blue-50 text-blue-600' : 'bg-blue-800 text-white')
-                                        : (isScrolled ? 'text-gray-700 hover:bg-blue-50' : 'text-blue-100 hover:bg-blue-800')
+                                    ? (isScrolled ? 'bg-blue-50 text-blue-600' : 'bg-blue-800 text-white')
+                                    : (isScrolled ? 'text-gray-700 hover:bg-blue-50' : 'text-blue-100 hover:bg-blue-800')
                                     }`}
                                 onClick={() => setIsMenuOpen(false)}
                             >
@@ -180,16 +199,16 @@ const Header = () => {
                                     </svg>
                                     <span className="text-sm">+880 1234 567890</span>
                                 </div>
-                                <a
-                                    href="#"
+                                <Link
+                                    to="/admission"
                                     className={`block w-full text-center px-4 py-2 rounded-full text-sm font-medium transition-colors ${isScrolled
-                                            ? 'bg-blue-600 text-white hover:bg-blue-700'
-                                            : 'bg-white text-blue-600 hover:bg-blue-50'
+                                        ? 'bg-blue-600 text-white hover:bg-blue-700'
+                                        : 'bg-white text-blue-600 hover:bg-blue-50'
                                         }`}
                                     onClick={() => setIsMenuOpen(false)}
                                 >
-                                    Admissions
-                                </a>
+                                    Apply for Admission
+                                </Link>
                             </div>
                         </nav>
                     </div>

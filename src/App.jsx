@@ -6,6 +6,7 @@ import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import AcademicsPage from './pages/AcademicsPage';
 import ContactPage from './pages/ContactPage';
+import AdmissionPage from './pages/AdmissionPage';
 
 const App = () => {
   return (
@@ -18,6 +19,7 @@ const App = () => {
             <Route path="/about" component={AboutPage} />
             <Route path="/academics" component={AcademicsPage} />
             <Route path="/contact" component={ContactPage} />
+            <Route path="/admission" component={AdmissionPage} />
           </Switch>
         </main>
         <Footer />
