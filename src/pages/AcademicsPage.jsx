@@ -219,25 +219,145 @@ const AcademicsPage = () => {
                 {/* Academic Facilities */}
                 {activeTab === 'facilities' && (
                     <div>
-                        <h2 className="text-3xl font-bold mb-6 text-gray-800">Academic Facilities</h2>
-                        <p className="mb-8 text-gray-600">
-                            We provide state-of-the-art facilities to support academic excellence and create an optimal learning environment. Our campus is equipped with modern amenities that enhance the educational experience of our students.
+                        <h2 className="text-3xl font-bold mb-6 text-gray-800 text-center">Academic Facilities</h2>
+                        <p className="mb-12 text-gray-600 text-lg max-w-4xl mx-auto text-center">
+                            We provide state-of-the-art facilities to support academic excellence and create an optimal learning environment.
+                            Our campus is equipped with modern amenities that enhance the educational experience of our students.
                         </p>
 
-                        <div className="space-y-8">
+                        <div className="space-y-16">
                             {facilities.map((facility, index) => (
-                                <div key={index} className="bg-white rounded-lg shadow-md overflow-hidden">
-                                    <div className="md:flex">
-                                        <div className="md:w-1/3">
-                                            <img src={facility.image} alt={facility.name} className="w-full h-full object-cover" />
+                                <div key={index} className={`bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl ${index % 2 === 0 ? '' : 'md:flex-row-reverse'}`}>
+                                    <div className="md:flex items-stretch">
+                                        <div className="md:w-1/2 relative overflow-hidden group">
+                                            <div className="absolute inset-0 bg-blue-900 opacity-20 group-hover:opacity-0 transition-opacity duration-300"></div>
+                                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                                            <img
+                                                src={facility.image}
+                                                alt={facility.name}
+                                                className="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105"
+                                            />
+                                            <h3 className="text-2xl md:hidden font-bold text-white absolute bottom-4 left-4 drop-shadow-lg">{facility.name}</h3>
                                         </div>
-                                        <div className="p-6 md:w-2/3">
-                                            <h3 className="text-xl font-semibold mb-3 text-gray-800">{facility.name}</h3>
-                                            <p className="text-gray-600">{facility.description}</p>
+                                        <div className="p-8 md:p-10 md:w-1/2 flex flex-col justify-center">
+                                            <div className="mb-4">
+                                                <div className="w-12 h-1 bg-blue-600"></div>
+                                                <h3 className="text-2xl font-bold mt-2 text-gray-800 hidden md:block">{facility.name}</h3>
+                                            </div>
+                                            <p className="text-gray-600 text-lg leading-relaxed mb-6">{facility.description}</p>
+                                            <div className="flex flex-wrap gap-4 mt-auto">
+                                                {facility.name === "Science Laboratory" && (
+                                                    <>
+                                                        <span className="px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium">Physics Lab</span>
+                                                        <span className="px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium">Chemistry Lab</span>
+                                                        <span className="px-4 py-2 bg-yellow-50 text-yellow-700 rounded-full text-sm font-medium">Biology Lab</span>
+                                                    </>
+                                                )}
+                                                {facility.name === "Computer Lab" && (
+                                                    <>
+                                                        <span className="px-4 py-2 bg-purple-50 text-purple-700 rounded-full text-sm font-medium">30+ Workstations</span>
+                                                        <span className="px-4 py-2 bg-indigo-50 text-indigo-700 rounded-full text-sm font-medium">High-speed Internet</span>
+                                                        <span className="px-4 py-2 bg-pink-50 text-pink-700 rounded-full text-sm font-medium">Development Tools</span>
+                                                    </>
+                                                )}
+                                                {facility.name === "Library" && (
+                                                    <>
+                                                        <span className="px-4 py-2 bg-red-50 text-red-700 rounded-full text-sm font-medium">5000+ Books</span>
+                                                        <span className="px-4 py-2 bg-amber-50 text-amber-700 rounded-full text-sm font-medium">Digital Catalog</span>
+                                                        <span className="px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-medium">Study Areas</span>
+                                                    </>
+                                                )}
+                                                {facility.name === "Digital Classroom" && (
+                                                    <>
+                                                        <span className="px-4 py-2 bg-teal-50 text-teal-700 rounded-full text-sm font-medium">Smart Boards</span>
+                                                        <span className="px-4 py-2 bg-cyan-50 text-cyan-700 rounded-full text-sm font-medium">AV Systems</span>
+                                                        <span className="px-4 py-2 bg-sky-50 text-sky-700 rounded-full text-sm font-medium">Interactive Learning</span>
+                                                    </>
+                                                )}
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             ))}
+                        </div>
+
+                        {/* Additional Facilities Showcase */}
+                        <div className="mt-16 pt-16 border-t border-gray-100">
+                            <h3 className="text-2xl font-bold mb-8 text-center text-gray-800">Additional Learning Spaces</h3>
+
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                                <div className="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-lg transition-shadow">
+                                    <div className="bg-blue-50 w-16 h-16 mx-auto rounded-lg flex items-center justify-center mb-4">
+                                        <svg className="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path>
+                                        </svg>
+                                    </div>
+                                    <h4 className="font-semibold text-gray-800 mb-1">Language Lab</h4>
+                                    <p className="text-gray-500 text-sm">Audio-visual learning for language mastery</p>
+                                </div>
+
+                                <div className="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-lg transition-shadow">
+                                    <div className="bg-green-50 w-16 h-16 mx-auto rounded-lg flex items-center justify-center mb-4">
+                                        <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path>
+                                        </svg>
+                                    </div>
+                                    <h4 className="font-semibold text-gray-800 mb-1">Math Resource Center</h4>
+                                    <p className="text-gray-500 text-sm">Models and tools for mathematical concepts</p>
+                                </div>
+
+                                <div className="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-lg transition-shadow">
+                                    <div className="bg-purple-50 w-16 h-16 mx-auto rounded-lg flex items-center justify-center mb-4">
+                                        <svg className="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                                        </svg>
+                                    </div>
+                                    <h4 className="font-semibold text-gray-800 mb-1">Art Studio</h4>
+                                    <p className="text-gray-500 text-sm">Creative space with art supplies and equipment</p>
+                                </div>
+
+                                <div className="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-lg transition-shadow">
+                                    <div className="bg-orange-50 w-16 h-16 mx-auto rounded-lg flex items-center justify-center mb-4">
+                                        <svg className="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                        </svg>
+                                    </div>
+                                    <h4 className="font-semibold text-gray-800 mb-1">Outdoor Learning Area</h4>
+                                    <p className="text-gray-500 text-sm">Natural environment for hands-on exploration</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Facilities Stats */}
+                        <div className="mt-16 bg-gradient-to-r from-blue-600 to-indigo-700 rounded-xl p-10 text-white">
+                            <h3 className="text-2xl font-bold mb-8 text-center">Our Facilities at a Glance</h3>
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
+                                <div className="text-center">
+                                    <div className="text-4xl font-bold mb-2">4</div>
+                                    <div className="text-blue-100">Science Labs</div>
+                                </div>
+                                <div className="text-center">
+                                    <div className="text-4xl font-bold mb-2">5000+</div>
+                                    <div className="text-blue-100">Library Books</div>
+                                </div>
+                                <div className="text-center">
+                                    <div className="text-4xl font-bold mb-2">30+</div>
+                                    <div className="text-blue-100">Computers</div>
+                                </div>
+                                <div className="text-center">
+                                    <div className="text-4xl font-bold mb-2">15</div>
+                                    <div className="text-blue-100">Digital Classrooms</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* CTA */}
+                        <div className="mt-16 text-center">
+                            <h3 className="text-2xl font-semibold text-gray-800 mb-4">Want to see our facilities in person?</h3>
+                            <p className="text-gray-600 mb-6">Schedule a campus tour and experience our learning environment firsthand.</p>
+                            <a href="#" className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium px-8 py-3 rounded-lg shadow-md transition-colors">
+                                Book a Campus Tour
+                            </a>
                         </div>
                     </div>
                 )}
