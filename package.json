@@ -1,0 +1,31 @@
+{
+  "name": "school-website",
+  "version": "1.0.0",
+  "description": "A website for a Bengali medium school for students from class six to class ten.",
+  "main": "src/index.jsx",
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "keywords": [
+    "school",
+    "education",
+    "react",
+    "tailwindcss"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "react": "^17.0.2",
+    "react-dom": "^17.0.2",
+    "react-router-dom": "^5.2.0",
+    "tailwindcss": "^2.2.19"
+  },
+  "devDependencies": {
+    "postcss": "^8.4.5",
+    "autoprefixer": "^10.4.2"
+  },
+  "homepage": "."
+}
