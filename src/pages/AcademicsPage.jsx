@@ -152,35 +152,212 @@ const AcademicsPage = () => {
                 {/* Curriculum */}
                 {activeTab === 'curriculum' && (
                     <div>
-                        <h2 className="text-3xl font-bold mb-6 text-gray-800">Our Curriculum</h2>
-                        <p className="mb-8 text-gray-600">
-                            Our curriculum follows the National Curriculum and Textbook Board (NCTB) guidelines while incorporating additional resources and activities to enrich the learning experience. We focus on developing both academic knowledge and practical skills that prepare students for further education and future careers.
-                        </p>
+                        <div className="text-center mb-12">
+                            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-800 relative inline-block">
+                                Our Curriculum
+                                <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-blue-600 mt-2"></div>
+                            </h2>
+                            <p className="mb-0 text-gray-600 text-lg max-w-4xl mx-auto">
+                                Our curriculum follows the National Curriculum and Textbook Board (NCTB) guidelines while incorporating additional resources and activities to enrich the learning experience. We focus on developing both academic knowledge and practical skills that prepare students for further education and future careers.
+                            </p>
+                        </div>
 
-                        <div className="grid md:grid-cols-2 gap-6">
-                            {curriculumDetails.map((item, index) => (
-                                <div key={index} className="bg-gray-50 rounded-lg p-6 shadow-sm">
-                                    <div className="flex justify-between items-center mb-4">
-                                        <h3 className="text-xl font-semibold text-blue-600">{item.subject}</h3>
-                                        <span className="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">{item.classes}</span>
+                        {/* Curriculum Philosophy */}
+                        <div className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white p-8 md:p-12 rounded-xl mb-16 shadow-lg">
+                            <div className="md:flex items-center">
+                                <div className="md:w-1/4 mb-6 md:mb-0 md:pr-8">
+                                    <div className="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center mx-auto">
+                                        <svg className="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                        </svg>
                                     </div>
-                                    <p className="text-gray-600">{item.description}</p>
+                                </div>
+                                <div className="md:w-3/4">
+                                    <h3 className="text-2xl font-bold mb-4">Our Educational Philosophy</h3>
+                                    <p className="text-blue-100 mb-4">We believe that education should develop the whole child—intellectually, socially, physically, and ethically. Our curriculum is designed to be comprehensive, balanced, and relevant to modern needs while respecting cultural heritage.</p>
+                                    <div className="flex flex-wrap gap-4">
+                                        <span className="px-4 py-2 bg-white/10 rounded-full text-sm font-medium">Student-Centered Learning</span>
+                                        <span className="px-4 py-2 bg-white/10 rounded-full text-sm font-medium">Critical Thinking</span>
+                                        <span className="px-4 py-2 bg-white/10 rounded-full text-sm font-medium">Practical Application</span>
+                                        <span className="px-4 py-2 bg-white/10 rounded-full text-sm font-medium">Future-Ready Skills</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Subject Categories */}
+                        <div className="mb-16">
+                            <h3 className="text-2xl font-semibold mb-8 text-center text-gray-800">Core Subject Areas</h3>
+                            <div className="grid md:grid-cols-4 gap-4 mb-8">
+                                <div className="bg-blue-50 p-6 rounded-xl text-center">
+                                    <div className="bg-blue-100 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4">
+                                        <svg className="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
+                                        </svg>
+                                    </div>
+                                    <h4 className="font-bold text-gray-800">Languages</h4>
+                                </div>
+                                <div className="bg-amber-50 p-6 rounded-xl text-center">
+                                    <div className="bg-amber-100 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4">
+                                        <svg className="w-8 h-8 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                                        </svg>
+                                    </div>
+                                    <h4 className="font-bold text-gray-800">Mathematics</h4>
+                                </div>
+                                <div className="bg-green-50 p-6 rounded-xl text-center">
+                                    <div className="bg-green-100 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4">
+                                        <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                                        </svg>
+                                    </div>
+                                    <h4 className="font-bold text-gray-800">Science</h4>
+                                </div>
+                                <div className="bg-purple-50 p-6 rounded-xl text-center">
+                                    <div className="bg-purple-100 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4">
+                                        <svg className="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <h4 className="font-bold text-gray-800">Social Studies</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Subject Details */}
+                        <div className="space-y-12 mb-16">
+                            {curriculumDetails.map((item, index) => (
+                                <div key={index} className={`bg-white rounded-xl shadow-md overflow-hidden transition-shadow hover:shadow-lg ${index % 2 === 0 ? 'md:flex' : 'md:flex flex-row-reverse'}`}>
+                                    <div className={`md:w-1/3 bg-gradient-to-br p-8 flex flex-col justify-center items-center text-center ${item.subject === 'Languages' ? 'from-blue-500 to-blue-700' :
+                                            item.subject === 'Mathematics' ? 'from-amber-500 to-amber-700' :
+                                                item.subject === 'Science' ? 'from-green-500 to-green-700' :
+                                                    item.subject === 'Social Studies' ? 'from-purple-500 to-purple-700' :
+                                                        item.subject === 'Computer Science' ? 'from-indigo-500 to-indigo-700' :
+                                                            item.subject === 'Religious Studies' ? 'from-teal-500 to-teal-700' :
+                                                                item.subject === 'Arts and Crafts' ? 'from-pink-500 to-pink-700' :
+                                                                    'from-orange-500 to-orange-700'
+                                        } text-white`}>
+                                        <h3 className="text-2xl font-bold mb-2">{item.subject}</h3>
+                                        <span className="bg-white/20 text-white px-4 py-1 rounded-full text-sm font-medium">{item.classes}</span>
+                                    </div>
+                                    <div className="md:w-2/3 p-8">
+                                        <p className="text-gray-600 text-lg mb-4">{item.description}</p>
+                                        <div className="flex flex-wrap gap-2">
+                                            {item.subject === 'Languages' && (
+                                                <>
+                                                    <span className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-medium">Bengali</span>
+                                                    <span className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-medium">English</span>
+                                                    <span className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-medium">Literature</span>
+                                                    <span className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-medium">Grammar</span>
+                                                </>
+                                            )}
+                                            {item.subject === 'Mathematics' && (
+                                                <>
+                                                    <span className="px-3 py-1 bg-amber-50 text-amber-700 rounded-full text-xs font-medium">Algebra</span>
+                                                    <span className="px-3 py-1 bg-amber-50 text-amber-700 rounded-full text-xs font-medium">Geometry</span>
+                                                    <span className="px-3 py-1 bg-amber-50 text-amber-700 rounded-full text-xs font-medium">Statistics</span>
+                                                    <span className="px-3 py-1 bg-amber-50 text-amber-700 rounded-full text-xs font-medium">Arithmetic</span>
+                                                </>
+                                            )}
+                                            {item.subject === 'Science' && (
+                                                <>
+                                                    <span className="px-3 py-1 bg-green-50 text-green-700 rounded-full text-xs font-medium">Physics</span>
+                                                    <span className="px-3 py-1 bg-green-50 text-green-700 rounded-full text-xs font-medium">Chemistry</span>
+                                                    <span className="px-3 py-1 bg-green-50 text-green-700 rounded-full text-xs font-medium">Biology</span>
+                                                    <span className="px-3 py-1 bg-green-50 text-green-700 rounded-full text-xs font-medium">Environmental Science</span>
+                                                </>
+                                            )}
+                                            {item.subject === 'Social Studies' && (
+                                                <>
+                                                    <span className="px-3 py-1 bg-purple-50 text-purple-700 rounded-full text-xs font-medium">History</span>
+                                                    <span className="px-3 py-1 bg-purple-50 text-purple-700 rounded-full text-xs font-medium">Geography</span>
+                                                    <span className="px-3 py-1 bg-purple-50 text-purple-700 rounded-full text-xs font-medium">Civics</span>
+                                                    <span className="px-3 py-1 bg-purple-50 text-purple-700 rounded-full text-xs font-medium">Economics</span>
+                                                </>
+                                            )}
+                                            {item.subject === 'Computer Science' && (
+                                                <>
+                                                    <span className="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-xs font-medium">Programming</span>
+                                                    <span className="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-xs font-medium">Computer Applications</span>
+                                                    <span className="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-xs font-medium">Digital Literacy</span>
+                                                </>
+                                            )}
+                                        </div>
+                                    </div>
                                 </div>
                             ))}
                         </div>
 
-                        <div className="mt-10 p-6 bg-blue-50 rounded-lg">
-                            <h3 className="text-xl font-semibold mb-4 text-gray-800">Assessment System</h3>
-                            <p className="text-gray-600 mb-4">
-                                Our assessment system includes a combination of continuous evaluation and traditional examinations:
+                        {/* Assessment System */}
+                        <div className="bg-white rounded-xl shadow-lg p-8 mb-16">
+                            <div className="md:flex items-start">
+                                <div className="md:w-1/3 mb-6 md:mb-0 md:pr-10">
+                                    <h3 className="text-2xl font-bold mb-4 text-gray-800">Assessment System</h3>
+                                    <p className="text-gray-600">
+                                        Our comprehensive assessment system balances continuous evaluation with traditional examinations to provide a holistic view of student progress and achievement.
+                                    </p>
+                                    <div className="mt-6">
+                                        <a href="#" className="inline-flex items-center text-blue-600 font-medium hover:text-blue-800">
+                                            View detailed grading policy
+                                            <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div className="md:w-2/3">
+                                    <div className="bg-gray-50 rounded-lg p-8">
+                                        <div className="space-y-6">
+                                            <div className="flex items-center">
+                                                <div className="w-full bg-gray-200 rounded-full h-3">
+                                                    <div className="bg-blue-600 h-3 rounded-full" style={{ width: '20%' }}></div>
+                                                </div>
+                                                <span className="ml-4 w-16 text-right font-semibold text-gray-700">20%</span>
+                                                <span className="ml-4 text-gray-600">Regular class tests and quizzes</span>
+                                            </div>
+                                            <div className="flex items-center">
+                                                <div className="w-full bg-gray-200 rounded-full h-3">
+                                                    <div className="bg-blue-600 h-3 rounded-full" style={{ width: '15%' }}></div>
+                                                </div>
+                                                <span className="ml-4 w-16 text-right font-semibold text-gray-700">15%</span>
+                                                <span className="ml-4 text-gray-600">Homework and assignments</span>
+                                            </div>
+                                            <div className="flex items-center">
+                                                <div className="w-full bg-gray-200 rounded-full h-3">
+                                                    <div className="bg-blue-600 h-3 rounded-full" style={{ width: '15%' }}></div>
+                                                </div>
+                                                <span className="ml-4 w-16 text-right font-semibold text-gray-700">15%</span>
+                                                <span className="ml-4 text-gray-600">Project work and presentations</span>
+                                            </div>
+                                            <div className="flex items-center">
+                                                <div className="w-full bg-gray-200 rounded-full h-3">
+                                                    <div className="bg-blue-600 h-3 rounded-full" style={{ width: '20%' }}></div>
+                                                </div>
+                                                <span className="ml-4 w-16 text-right font-semibold text-gray-700">20%</span>
+                                                <span className="ml-4 text-gray-600">Mid-term examinations</span>
+                                            </div>
+                                            <div className="flex items-center">
+                                                <div className="w-full bg-gray-200 rounded-full h-3">
+                                                    <div className="bg-blue-600 h-3 rounded-full" style={{ width: '30%' }}></div>
+                                                </div>
+                                                <span className="ml-4 w-16 text-right font-semibold text-gray-700">30%</span>
+                                                <span className="ml-4 text-gray-600">Final examinations</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Academic Calendar */}
+                        <div className="text-center">
+                            <h3 className="text-2xl font-semibold mb-4 text-gray-800">Academic Calendar</h3>
+                            <p className="text-gray-600 mb-8 max-w-3xl mx-auto">
+                                Our structured academic calendar ensures systematic coverage of the curriculum with timely assessments and adequate breaks.
                             </p>
-                            <ul className="list-disc list-inside space-y-2 text-gray-600">
-                                <li>Regular class tests and quizzes (20%)</li>
-                                <li>Homework and assignments (15%)</li>
-                                <li>Project work and presentations (15%)</li>
-                                <li>Mid-term examinations (20%)</li>
-                                <li>Final examinations (30%)</li>
-                            </ul>
+                            <div className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium px-8 py-3 rounded-lg shadow-md transition-colors">
+                                Download Academic Calendar
+                            </div>
                         </div>
                     </div>
                 )}

@@ -72,6 +72,15 @@ const Header = () => {
                             Academics
                         </Link>
                         <Link
+                            to="/teaching-methods"
+                            className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${isActive('/teaching-methods')
+                                ? (isScrolled ? 'text-blue-600 bg-blue-50' : 'text-white bg-blue-700')
+                                : (isScrolled ? 'text-gray-700 hover:text-blue-600 hover:bg-blue-50' : 'text-blue-100 hover:text-white hover:bg-blue-700')
+                                }`}
+                        >
+                            Teaching Methods
+                        </Link>
+                        <Link
                             to="/admission"
                             className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${isActive('/admission')
                                 ? (isScrolled ? 'text-blue-600 bg-blue-50' : 'text-white bg-blue-700')
@@ -171,6 +180,16 @@ const Header = () => {
                                 onClick={() => setIsMenuOpen(false)}
                             >
                                 Academics
+                            </Link>
+                            <Link
+                                to="/teaching-methods"
+                                className={`px-3 py-2 rounded-md text-base font-medium ${isActive('/teaching-methods')
+                                    ? (isScrolled ? 'bg-blue-50 text-blue-600' : 'bg-blue-800 text-white')
+                                    : (isScrolled ? 'text-gray-700 hover:bg-blue-50' : 'text-blue-100 hover:bg-blue-800')
+                                    }`}
+                                onClick={() => setIsMenuOpen(false)}
+                            >
+                                Teaching Methods
                             </Link>
                             <Link
                                 to="/admission"
