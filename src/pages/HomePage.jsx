@@ -50,24 +50,34 @@ const HomePage = () => {
     return (
         <div>
             {/* Hero Section */}
-            <section className="bg-blue-600 text-white">
-                <div className="container mx-auto px-4 py-16 md:py-24">
+            <section className="relative bg-gradient-to-r from-blue-800 to-blue-600 text-white">
+                {/* Background Image with Overlay */}
+                <div className="absolute inset-0 z-0">
+                    <img
+                        src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2070&q=80"
+                        alt="School building background"
+                        className="w-full h-full object-cover opacity-25"
+                    />
+                    <div className="absolute inset-0 bg-blue-900 opacity-60"></div>
+                </div>
+
+                <div className="container mx-auto px-4 py-20 md:py-28 relative z-10">
                     <div className="grid md:grid-cols-2 gap-8 items-center">
                         <div>
                             <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight">Welcome to Bengali School</h1>
                             <p className="text-xl mb-6 text-blue-100">Empowering minds, building futures. Excellence in education since 1995.</p>
                             <p className="mb-8 text-blue-100">We provide quality education for students from class six to class ten in a nurturing and stimulating environment.</p>
                             <div className="flex flex-wrap gap-4">
-                                <a href="#" className="bg-white text-blue-600 hover:bg-blue-50 font-medium py-2 px-6 rounded-full transition-colors shadow-md">
+                                <a href="#" className="bg-white text-blue-700 hover:bg-blue-50 font-medium py-2 px-6 rounded-full transition-colors shadow-md">
                                     Admission Info
                                 </a>
-                                <a href="#" className="bg-transparent hover:bg-blue-500 border border-white text-white font-medium py-2 px-6 rounded-full transition-colors">
+                                <a href="#" className="bg-transparent hover:bg-blue-700 border border-white text-white font-medium py-2 px-6 rounded-full transition-colors">
                                     Contact Us
                                 </a>
                             </div>
                         </div>
                         <div className="hidden md:block">
-                            <div className="rounded-lg overflow-hidden shadow-xl">
+                            <div className="rounded-lg overflow-hidden shadow-2xl border-4 border-white">
                                 <img
                                     src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-1.2.1&auto=format&fit=crop&q=80&w=1470"
                                     alt="Students in classroom"
@@ -201,8 +211,18 @@ const HomePage = () => {
             </section>
 
             {/* Call to Action Section */}
-            <section className="py-16 bg-blue-600 text-white">
-                <div className="container mx-auto px-4 text-center">
+            <section className="py-16 relative text-white">
+                {/* Background Image with Overlay */}
+                <div className="absolute inset-0 z-0">
+                    <img
+                        src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2070&q=80"
+                        alt="School library background"
+                        className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-blue-900 opacity-75"></div>
+                </div>
+
+                <div className="container mx-auto px-4 text-center relative z-10">
                     <h2 className="text-3xl font-bold mb-4">Ready to Join Our School?</h2>
                     <p className="text-xl mb-8 max-w-3xl mx-auto">Applications for the 2025-2026 academic year are now open. Secure your child's future with us.</p>
                     <div className="flex justify-center gap-4 flex-wrap">
