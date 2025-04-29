@@ -1,19 +1,28 @@
 import React, { useState } from 'react';
 
 const AdmissionPage = () => {
-    // State for application form
+    // State for application form - enhanced with all fields in our database schema
     const [formData, setFormData] = useState({
         studentName: '',
         dateOfBirth: '',
         gender: '',
         appliedClass: '',
+        previousSchool: '',
+        previousGrade: '',
         parentName: '',
+        relationship: 'Parent',
         contactNumber: '',
+        alternateContactNumber: '',
         email: '',
         address: '',
-        previousSchool: '',
-        message: ''
+        bloodGroup: '',
+        healthIssues: '',
+        additionalNotes: ''
     });
+
+    const [submitting, setSubmitting] = useState(false);
+    const [submitSuccess, setSubmitSuccess] = useState(false);
+    const [submitError, setSubmitError] = useState(null);
 
     // Handle input changes
     const handleChange = (e) => {
@@ -25,24 +34,57 @@ const AdmissionPage = () => {
     };
 
     // Handle form submission
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log('Form submitted:', formData);
-        // Here you would typically send the data to your backend
-        alert('Application submitted successfully! We will contact you soon.');
-        // Reset form
-        setFormData({
-            studentName: '',
-            dateOfBirth: '',
-            gender: '',
-            appliedClass: '',
-            parentName: '',
-            contactNumber: '',
-            email: '',
-            address: '',
-            previousSchool: '',
-            message: ''
-        });
+        setSubmitting(true);
+        setSubmitError(null);
+
+        try {
+            const response = await fetch('/api/students', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData),
+            });
+
+            if (!response.ok) {
+                throw new Error(`Error: ${response.statusText}`);
+            }
+
+            const data = await response.json();
+            console.log('Form submitted successfully:', data);
+
+            // Reset form and show success message
+            setFormData({
+                studentName: '',
+                dateOfBirth: '',
+                gender: '',
+                appliedClass: '',
+                previousSchool: '',
+                previousGrade: '',
+                parentName: '',
+                relationship: 'Parent',
+                contactNumber: '',
+                alternateContactNumber: '',
+                email: '',
+                address: '',
+                bloodGroup: '',
+                healthIssues: '',
+                additionalNotes: ''
+            });
+
+            setSubmitSuccess(true);
+            setTimeout(() => {
+                setSubmitSuccess(false);
+            }, 5000);
+
+        } catch (error) {
+            console.error('Error submitting form:', error);
+            setSubmitError(error.message);
+        } finally {
+            setSubmitting(false);
+        }
     };
 
     return (
@@ -482,7 +524,7 @@ const AdmissionPage = () => {
                 </div>
             </section>
 
-            {/* Application Form - Enhanced with professional design */}
+            {/* Application Form - Enhanced with additional fields for our database */}
             <section id="application-form" className="py-16 md:py-20 bg-gray-50 relative">
                 {/* Subtle background pattern */}
                 <div className="absolute inset-0 z-0 opacity-5" style={{ backgroundImage: "url('https://www.transparenttextures.com/patterns/brushed-alum.png')" }}></div>
@@ -494,10 +536,41 @@ const AdmissionPage = () => {
                         <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-indigo-600 mx-auto my-6"></div>
                         <p className="max-w-3xl mx-auto text-gray-600 text-lg">
                             Fill out the application form below to start your child's educational journey with Bengali School.
+                            All information will be securely stored in our database.
                         </p>
                     </div>
 
                     <div className="max-w-4xl mx-auto">
+                        {submitSuccess && (
+                            <div className="mb-8 bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded-md">
+                                <div className="flex">
+                                    <div className="flex-shrink-0">
+                                        <svg className="h-5 w-5 text-green-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                                        </svg>
+                                    </div>
+                                    <div className="ml-3">
+                                        <p className="text-sm">Application submitted successfully! We will contact you soon with further details.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {submitError && (
+                            <div className="mb-8 bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-md">
+                                <div className="flex">
+                                    <div className="flex-shrink-0">
+                                        <svg className="h-5 w-5 text-red-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                            <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                                        </svg>
+                                    </div>
+                                    <div className="ml-3">
+                                        <p className="text-sm">There was an error submitting your application. Please try again or contact the admission office.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
                         <form onSubmit={handleSubmit} className="bg-white p-8 md:p-10 rounded-xl shadow-xl border border-gray-200">
                             {/* Form Header */}
                             <div className="mb-10 pb-6 border-b border-gray-200">
@@ -652,6 +725,29 @@ const AdmissionPage = () => {
                                 </div>
 
                                 <div>
+                                    <label htmlFor="relationship" className="block text-sm font-medium text-gray-700 mb-1">Relationship <span className="text-red-500">*</span></label>
+                                    <div className="mt-1 relative rounded-md shadow-sm">
+                                        <select
+                                            id="relationship"
+                                            name="relationship"
+                                            value={formData.relationship}
+                                            onChange={handleChange}
+                                            className="block w-full pl-4 pr-10 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent text-gray-700 transition duration-150 appearance-none"
+                                            required
+                                        >
+                                            <option value="Parent">Parent</option>
+                                            <option value="Guardian">Guardian</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                        <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                            <svg className="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
                                     <label htmlFor="contactNumber" className="block text-sm font-medium text-gray-700 mb-1">Contact Number <span className="text-red-500">*</span></label>
                                     <div className="mt-1 relative rounded-md shadow-sm">
                                         <input
@@ -662,6 +758,26 @@ const AdmissionPage = () => {
                                             onChange={handleChange}
                                             className="block w-full pl-4 pr-10 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent text-gray-700 transition duration-150"
                                             required
+                                            placeholder="e.g. +880 1700-000000"
+                                        />
+                                        <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                            <svg className="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label htmlFor="alternateContactNumber" className="block text-sm font-medium text-gray-700 mb-1">Alternate Contact Number</label>
+                                    <div className="mt-1 relative rounded-md shadow-sm">
+                                        <input
+                                            type="tel"
+                                            id="alternateContactNumber"
+                                            name="alternateContactNumber"
+                                            value={formData.alternateContactNumber}
+                                            onChange={handleChange}
+                                            className="block w-full pl-4 pr-10 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent text-gray-700 transition duration-150"
                                             placeholder="e.g. +880 1700-000000"
                                         />
                                         <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
@@ -732,6 +848,21 @@ const AdmissionPage = () => {
                                 </div>
 
                                 <div>
+                                    <label htmlFor="previousGrade" className="block text-sm font-medium text-gray-700 mb-1">Previous Grade/Score</label>
+                                    <div className="mt-1 relative rounded-md shadow-sm">
+                                        <input
+                                            type="text"
+                                            id="previousGrade"
+                                            name="previousGrade"
+                                            value={formData.previousGrade}
+                                            onChange={handleChange}
+                                            className="block w-full pl-4 pr-10 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent text-gray-700 transition duration-150"
+                                            placeholder="Previous academic performance"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div>
                                     <label htmlFor="address" className="block text-sm font-medium text-gray-700 mb-1">Complete Address <span className="text-red-500">*</span></label>
                                     <div className="mt-1 relative rounded-md shadow-sm">
                                         <textarea
@@ -753,13 +884,52 @@ const AdmissionPage = () => {
                                     </div>
                                 </div>
 
+                                <div className="grid md:grid-cols-2 gap-x-8 gap-y-6">
+                                    <div>
+                                        <label htmlFor="bloodGroup" className="block text-sm font-medium text-gray-700 mb-1">Blood Group</label>
+                                        <div className="mt-1 relative rounded-md shadow-sm">
+                                            <select
+                                                id="bloodGroup"
+                                                name="bloodGroup"
+                                                value={formData.bloodGroup}
+                                                onChange={handleChange}
+                                                className="block w-full pl-4 pr-10 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent text-gray-700 transition duration-150"
+                                            >
+                                                <option value="">Select Blood Group</option>
+                                                <option value="A+">A+</option>
+                                                <option value="A-">A-</option>
+                                                <option value="B+">B+</option>
+                                                <option value="B-">B-</option>
+                                                <option value="AB+">AB+</option>
+                                                <option value="AB-">AB-</option>
+                                                <option value="O+">O+</option>
+                                                <option value="O-">O-</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label htmlFor="healthIssues" className="block text-sm font-medium text-gray-700 mb-1">Health Issues (if any)</label>
+                                        <div className="mt-1 relative rounded-md shadow-sm">
+                                            <input
+                                                type="text"
+                                                id="healthIssues"
+                                                name="healthIssues"
+                                                value={formData.healthIssues}
+                                                onChange={handleChange}
+                                                className="block w-full pl-4 pr-10 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent text-gray-700 transition duration-150"
+                                                placeholder="Any health issues we should be aware of"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <div>
-                                    <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">Additional Information / Special Requirements</label>
+                                    <label htmlFor="additionalNotes" className="block text-sm font-medium text-gray-700 mb-1">Additional Information / Special Requirements</label>
                                     <div className="mt-1 relative rounded-md shadow-sm">
                                         <textarea
-                                            id="message"
-                                            name="message"
-                                            value={formData.message}
+                                            id="additionalNotes"
+                                            name="additionalNotes"
+                                            value={formData.additionalNotes}
                                             onChange={handleChange}
                                             rows="3"
                                             className="block w-full pl-4 pr-10 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent text-gray-700 transition duration-150"
@@ -781,12 +951,25 @@ const AdmissionPage = () => {
                                 </div>
                                 <button
                                     type="submit"
-                                    className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-medium py-3 px-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 inline-flex items-center focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                                    disabled={submitting}
+                                    className={`bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-medium py-3 px-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 inline-flex items-center focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 ${submitting ? 'opacity-50 cursor-not-allowed' : ''}`}
                                 >
-                                    <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"></path>
-                                    </svg>
-                                    Submit Application
+                                    {submitting ? (
+                                        <>
+                                            <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                            </svg>
+                                            Submitting...
+                                        </>
+                                    ) : (
+                                        <>
+                                            <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"></path>
+                                            </svg>
+                                            Submit Application
+                                        </>
+                                    )}
                                 </button>
                             </div>
                         </form>
