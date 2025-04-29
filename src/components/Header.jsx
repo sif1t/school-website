@@ -33,12 +33,15 @@ const Header = () => {
                 <div className="flex justify-between items-center">
                     {/* Logo */}
                     <Link to="/" className="flex items-center space-x-3">
-                        <div className={`w-10 h-10 rounded-full flex items-center justify-center ${isScrolled ? 'bg-blue-600' : 'bg-white'}`}>
-                            <span className={`text-xl font-bold ${isScrolled ? 'text-white' : 'text-blue-700'}`}>BS</span>
+                        <div className={`w-12 h-12 rounded-full flex items-center justify-center ${isScrolled ? 'bg-blue-600' : 'bg-white'} shadow-lg transform transition-transform duration-300 hover:scale-110`}>
+                            <span className={`text-xl font-bold ${isScrolled ? 'text-white' : 'text-blue-700'} font-serif`}>PAE</span>
                         </div>
                         <div>
-                            <h1 className={`text-xl font-bold ${isScrolled ? 'text-blue-600' : 'text-white'}`}>Bengali School</h1>
-                            <p className={`text-xs hidden md:block ${isScrolled ? 'text-gray-600' : 'text-blue-100'}`}>Excellence in Education Since 1995</p>
+                            <h1 className={`text-2xl font-bold ${isScrolled ? 'text-blue-600' : 'text-white'} font-serif tracking-wide`}>
+                                Pathways Academy
+                                <span className="text-yellow-400 ml-1">of Excellence</span>
+                            </h1>
+                            <p className={`text-xs hidden md:block ${isScrolled ? 'text-gray-600' : 'text-blue-100'} italic`}>Nurturing Minds, Inspiring Futures Since 1995</p>
                         </div>
                     </Link>
 
